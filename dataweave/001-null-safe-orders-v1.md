@@ -1,7 +1,7 @@
 # [ID] Null Safe promt
 **Category:**  DataWeave 
 
-**Status:**  Tested
+**Status:**  Retired or Superseded by v2
 
 **Model/tool used:**  Playground, Dataweave 2.0
 
