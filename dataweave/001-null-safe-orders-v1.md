@@ -226,12 +226,8 @@ Result: Partial
 Bugs found in AI output: NA
 
 ## What I learned
-- With the prompt i wrote the output generated with including all fields from payload and it ommitted the null or empty values which are missing.
-**The 4 biggest problems**
-1. No actual data. The AI will invent an input and output, and your script will be built on its guess. The sample orders JSON must be pasted in, which is the number one rule of DataWeave prompts.
-2. "Handle nulls safely" has no policy. For each field, which should it do: default, omit, or fail? You asked in my last review whether total: 0 is right for an order with no items. That decision belongs in your prompt.
-3. "No hardcoded values" conflicts with defaults. A fallback like "unknown@example.com" is a hardcoded value. Say "defaults come from a variable at the top of the script" or allow specific defaults.
-4. Missing technical constraints. Mule version, output type, and the chaining rule you learned (wrap each lambda in parentheses) are all absent. Without that rule, the AI repeats the map on Boolean error I gave you.
+- With the prompt v1 the output generated with including all fields from payload and it ommitted the null or empty values which are missing.
+- v1 omitted missing fields and passed through all input fields, while v2 followed the rules and returned only the requested fields.
 
 ## Next version change
 - 002-null-safe-orders-v2.md
