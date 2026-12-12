@@ -26,7 +26,7 @@ Why it happened: the original prompt didn't define the output shape, so the AI p
 **Rule:** map to an explicit output contract (an allowlist of fields) unless pass-through is a deliberate decision.
 
 | Test input |	Expected |	Original prompt	| Improved prompt |
-| --- | --- | --- | --- 
+| --- | --- | --- | --- |
 | Null email |	unknown@example.com	| Field omitted ✗ |	Default ✓ |
 | Empty email "" |	unknown@example.com |	? |	? |
 | items: null |	total: 0 |	? |	? |
