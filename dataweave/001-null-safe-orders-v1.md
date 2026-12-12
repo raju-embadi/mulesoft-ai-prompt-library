@@ -10,15 +10,22 @@ Prompt for null-safe check in Data Weave expression
 
 ## Prompt (R-T-C-F-C)
 **Role:**
+
 Act as a Senior MuleSoft Developer with expertise in DataWeave 2.0, API development, data transformation, and production-grade error handling.
+
 **Task:**
+
 Develop a null-safe DataWeave 2.0 script that transforms the given input JSON into the required output JSON without throwing null pointer, missing field.
+
 **Context:**
+
 The script must handle:
 Null input payloads.
 Missing JSON fields.
 Empty strings and empty arrays.
+
 **Format:**
+
 Provide:
 1. Complete DataWeave 2.0 code.
 2. Input JSON example.
@@ -26,11 +33,14 @@ Provide:
 4. Explanation of each transformation.
 5. Null-handling techniques used.
 6. Positive and negative test cases.
+   
 **Constraints:**
+
 DataWeave 2.0 syntax only. Handle nulls safely. No hardcoded values. If something is ambiguous, ask before assuming.
 
 ## Sample input (sanitized)
-```python
+
+```
 [
   { "id": "O-1001", "status": "SHIPPED", "date": "2026-12-01T10:30:00Z", "customer": { "email": "a@example.com" },
     "items": [ { "sku": "A1", "qty": 2, "price": 10.00 }, { "sku": "B2", "qty": 1, "price": 25.50 } ] },
