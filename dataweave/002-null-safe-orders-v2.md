@@ -1,15 +1,19 @@
 # [ID] Null Safe prompt v2
 
 **Category:** DataWeave
+
 **Status:** Tested 
-**Model/tool used:** [e.g., Claude, date tested]
+
+**Model/tool used:**  Dataweave 2.0, Playground
 **Date:** 2026-12-12
+
 **Version:** v2
 
 ## Goal
 Improved bersion of prompt fot null-safe
 
 ## Prompt (R-T-C-F-C)
+
 **Role:**
 
 You are a senior MuleSoft developer reviewing and writing DataWeave 2.0 for Mule 4 EE.
@@ -24,7 +28,8 @@ Orders come from an e-commerce system. Known data problems: customer.email can b
 
 Input sample:
 
- """[
+ ```
+[
   { "id": "O-1001", "status": "SHIPPED", "date": "2026-12-01T10:30:00Z", "customer": { "email": "a@example.com" },
     "items": [ { "sku": "A1", "qty": 2, "price": 10.00 }, { "sku": "B2", "qty": 1, "price": 25.50 } ] },
   { "id": "O-1002", "status": "PENDING", "date": "2026-12-03T08:15:00Z", "customer": { "email": null },
@@ -36,7 +41,7 @@ Input sample:
   { "id": "O-4001", "status": "NEW", "date": "2026-12-05T17:45:00Z",
     "items": [ { "sku": "A1", "qty": null, "price": 10 }, { "sku": "B2", "qty": 3 } ] }
 ]
-"""
+```
 Expected output: """{ orderId, status, total, orderDate (yyyy-MM-dd), email }"""
 
 Rules per case:
@@ -54,8 +59,37 @@ Rules per case:
 
 DataWeave 2.0 only. Defaults in var declarations at the top. Wrap every lambda in parentheses when chaining. Don't invent functions; if unsure a function exists, say so. If anything is ambiguous, ask before writing code.
 
-## Sample input (sanitized)
-Aboved Added
+## Script received
+```
+%dw 2.0
+output application/json
+
+// Defaults (single place to change)
+var defaultEmail = "unknown@example.com"
+var defaultTotal = 0
+var defaultDate  = null
+var dateFormat   = "yyyy-MM-dd"
+
+// isBlank (dw::Core, Mule 4.3+/DW 2.2+) is true for null, "" and whitespace-only strings
+fun safeEmail(email) =
+  if (isBlank(email)) defaultEmail else email
+
+fun safeTotal(items) =
+  if (isEmpty(items)) defaultTotal
+  else items reduce ((item, acc = 0) -> acc + ((item.qty default 0) * (item.price default 0)))
+
+fun safeDate(date) =
+  if (isBlank(date)) defaultDate
+  else (date as DateTime) as String {format: dateFormat}
+---
+(payload default []) map ((order) -> {
+  orderId:   order.id,
+  status:    order.status,
+  total:     safeTotal(order.items),
+  orderDate: safeDate(order.date),
+  email:     safeEmail(order.customer.email)
+})
+```
 
 ## Output received
 ```[
