@@ -7,28 +7,29 @@
 **Version:** v1
 
 ## Goal
-One sentence: what problem this solves.
 
-## Prompt (R-T-C-F-C)
-**Role:**
-**Task:**
-**Context:**
-**Format:**
-**Constraints:**
+What outcome should the AI produce?
 
-## Sample input (sanitized)
-(Mock data only)
+## Context
 
-## Output received
-(Summary or key excerpt)
+Describe the Mule application, runtime, scope, and relevant constraints.
 
-## Validation
-How I checked it: Playground / MUnit / manual review
-Result: Pass | Fail | Partial
-Bugs found in AI output:
+## Input
 
-## What I learned
-- 
+```text
+Paste the relevant configuration, script, logs, or code here.
+```
 
-## Next version change
--
+## Instructions
+
+- Ask for a concise answer.
+- Request assumptions explicitly.
+- Include edge cases and validation steps.
+
+## Expected Output
+
+Describe the required format and level of detail.
+
+## Notes
+
+Record the model, date, and result quality.
