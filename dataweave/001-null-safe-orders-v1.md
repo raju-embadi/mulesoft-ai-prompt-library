@@ -1,8 +1,12 @@
 # [ID] Null Safe promt
 **Category:**  DataWeave 
-**Status:**  Tested 
+
+**Status:**  Tested
+
 **Model/tool used:**  Playground, Dataweave 2.0
+
 **Date:** 2026-12-12
+
 **Version:**  v1
 
 ## Goal
