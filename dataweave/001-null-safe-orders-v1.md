@@ -1,9 +1,9 @@
 # [ID] Null Safe promt
-**Category:** DataWeave 
-**Status:** Tested 
-**Model/tool used:** [e.g., Claude, date tested]
+**Category:**  DataWeave 
+**Status:**  Tested 
+**Model/tool used:**  Playground, Dataweave 2.0
 **Date:** 2026-12-12
-**Version:** v1
+**Version:**  v1
 
 ## Goal
 Prompt for null-safe check in Data Weave expression
@@ -54,7 +54,68 @@ DataWeave 2.0 syntax only. Handle nulls safely. No hardcoded values. If somethin
     "items": [ { "sku": "A1", "qty": null, "price": 10 }, { "sku": "B2", "qty": 3 } ] }
 ]
 ```
+## Script received
+```
+%dw 2.0
+import try, orElse from dw::Runtime
+output application/json skipNullOn="everywhere"
 
+// ---- TEST-ONLY CONFIG (Playground). In Mule, replace with p("...") or vars.* ----
+var dateFmt       = "yyyy-MM-dd"
+var defaultStatus = "UNKNOWN"
+// -----------------------------------------------------------------------------------
+
+// Blank/whitespace strings -> null; other values pass through
+fun clean(v) = v match {
+  case s is String -> if (isBlank(s)) null else trim(s)
+  else -> v
+}
+
+// Safe numeric cast: null, "", "abc" -> 0 instead of an error
+fun toNum(v) = if (clean(v) == null) 0 else (try(() -> v as Number) orElse 0)
+
+// Safe date formatting: null, blank, or invalid -> null (key omitted)
+fun toDate(v) =
+  if (clean(v) == null) null
+  else (try(() -> (v as DateTime) as String {format: dateFmt}) orElse null)
+
+// Null/non-array items -> []; non-object entries dropped
+fun lines(items) =
+  (if (items is Array) items else [])
+    filter ($ is Object)
+    map (item) -> do {
+      var qty   = toNum(item.qty)
+      var price = toNum(item.price)
+      ---
+      {
+        sku:       clean(item.sku),
+        quantity:  qty,
+        unitPrice: price,
+        lineTotal: qty * price
+      }
+    }
+
+// Normalise the payload to an array of objects
+var orders = payload match {
+  case is Array  -> payload
+  case is Object -> [payload]
+  else           -> []
+}
+---
+orders filter ($ is Object) map (o) -> do {
+  var items = lines(o.items)
+  ---
+  {
+    orderId:       clean(o.id),
+    status:        clean(o.status) default defaultStatus,
+    orderDate:     toDate(o.date),
+    customerEmail: clean(o.customer.email),
+    itemCount:     sizeOf(items),
+    totalAmount:   sum(items map ($.lineTotal)),
+    items:         items
+  }
+}
+```
 
 ## Output received
 ```[
