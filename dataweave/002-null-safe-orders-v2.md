@@ -47,8 +47,11 @@ Expected output: """{ orderId, status, total, orderDate (yyyy-MM-dd), email }"""
 Rules per case:
 
 -> Whole payload null → return []
+
 -> Email null/empty → "unknown@example.com"
+
 -> items null/empty → total: 0
+
 -> date missing → orderDate: null
 
 **Format:**
