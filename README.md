@@ -15,16 +15,10 @@ This library collects reusable, specific prompts for learning and working with M
 
 ## Library Index
 
-| Area | Description |
-|---|---|
-| [Templates](templates/) | Reusable prompt-entry format |
-| [DataWeave](dataweave/) | Transformations, explanations, and edge cases |
-| [Flows and Errors](flows-and-errors/) | Flow design and error-handler prompts |
-| [MUnit](munit/) | Test generation and coverage prompts |
-| [Troubleshooting](troubleshooting/) | Diagnostics and root-cause prompts |
-| [Architecture](architecture/) | Integration and deployment design prompts |
-| [Code Review](code-review/) | Mule and DataWeave review prompts |
-| [Evaluations](evaluations/) | Prompt-quality comparison and testing prompts |
+| ID | Title | Category | Status | Tested in |
+|----|-------|----------|--------|-----------|
+| 001 v1 | Null-safe orders (vague) | DataWeave | Superseded | Playground |
+| 001 v2 | Null-safe orders (rules per case) | DataWeave | Tested | Playground |
 
 ## Structure
 
@@ -34,7 +28,8 @@ mulesoft-ai-prompt-library/
 ├── templates/
 │   └── prompt-template.md
 ├── dataweave/
-│   ├── 001-null-safe-orders.md
+│   ├── 001-null-safe-orders-v1.md
+|   ├── 002-null-safe-orders-v2.md
 │   ├── 002-explain-script.md
 │   └── 003-edge-case-generator.md
 ├── flows-and-errors/
