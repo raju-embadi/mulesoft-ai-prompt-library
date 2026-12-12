@@ -17,7 +17,10 @@ Neither original nor improved was "wrong". Without a spec, correctness has no de
 
 Observation 2: extra fields in the output
 
-Why it happened: the original prompt didn't define the output shape, so I passed all input fields through. My improved prompt gave an explicit field list, so only those fields came out.
+**Why it happened:** 
+
+In v1 I did not state a null policy, and the AI omitted the email and date fields. 
+In v2 I wrote a rule for each case and the output followed them.
 
 This matters in real projects:
 
